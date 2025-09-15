@@ -21,7 +21,7 @@ const caseStudies = [
       { metric: '标注准确率', value: '提升至97%', icon: CheckCircle },
       { metric: '成本节约', value: '降低60%', icon: TrendingUp }
     ],
-    testimonial: 'Axon平台极大地提升了我们的影像标注效率，AI辅助功能非常智能，质量控制体系也很完善。',
+    testimonial: 'Axon平台极大提升了我们的影像标注效率，AI辅助功能非常智能，质量控制体系也很完善。',
     author: '李主任',
     position: '影像科主任'
   },
@@ -129,7 +129,7 @@ export function CaseStudies() {
                   </h4>
                   
                   <div className="grid grid-cols-1 gap-4 mb-8">
-                    {study.results.map((result, resultIndex) => {
+                    {study.results.map((result) => {
                       const Icon = result.icon
                       return (
                         <div key={result.metric} className="flex items-center gap-3">

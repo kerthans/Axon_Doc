@@ -2,7 +2,6 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -167,33 +166,99 @@
   * {
     @apply border-border;
   }
-  body {
+  
+  /* 防止横向滚动条 */
+  html, body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  
+  /* 确保所有容器不超出视口 */
+  * {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  
+  /* 防止图片和媒体元素溢出 */
+  img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
   }
 }
 
-/* 自定义滚动条 */
+/* 丝滑优雅的自定义滚动条 */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 12px;
+  height: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: rgba(241, 245, 249, 0.3);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #059669, #047857);
-  border-radius: 4px;
+  background: linear-gradient(135deg, 
+    rgba(5, 150, 105, 0.8) 0%, 
+    rgba(4, 120, 87, 0.9) 50%, 
+    rgba(6, 95, 70, 1) 100%);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #047857, #065f46);
+  background: linear-gradient(135deg, 
+    rgba(4, 120, 87, 0.9) 0%, 
+    rgba(6, 95, 70, 1) 50%, 
+    rgba(5, 78, 56, 1) 100%);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.15);
+  transform: scale(1.05);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(135deg, 
+    rgba(6, 95, 70, 1) 0%, 
+    rgba(5, 78, 56, 1) 100%);
+  transform: scale(0.95);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 暗色模式滚动条 */
+.dark ::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, 
+    rgba(5, 150, 105, 0.7) 0%, 
+    rgba(4, 120, 87, 0.8) 50%, 
+    rgba(6, 95, 70, 0.9) 100%);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, 
+    rgba(5, 150, 105, 0.8) 0%, 
+    rgba(4, 120, 87, 0.9) 50%, 
+    rgba(6, 95, 70, 1) 100%);
 }
 
 /* 平滑滚动 */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* 为固定导航栏留出空间 */
 }
 
 /* 选择文本样式 */
@@ -206,6 +271,7 @@ html {
 :focus-visible {
   outline: 2px solid #059669;
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* 动画性能优化 */
@@ -213,6 +279,7 @@ html {
 .animate-bounce,
 .animate-spin {
   animation-fill-mode: both;
+  will-change: transform;
 }
 
 /* 减少动画对于偏好减少动画的用户 */
@@ -224,4 +291,34 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* 响应式容器优化 */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* 防止浮动元素溢出 */
+.overflow-hidden {
+  overflow: hidden;
+}
+
+/* 确保网格布局不溢出 */
+.grid {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* 优化长文本处理 */
+.break-words {
+  word-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
 }
